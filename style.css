@@ -1,0 +1,1227 @@
+/* ============================================
+   AADYA BEAUTY PARLOUR — STYLESHEET
+   Professional redesign
+   ============================================ */
+
+/* ---------- 1. RESET & VARIABLES ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #FDF6F0;
+    --cream-deep: #F6E7DB;
+    --rose: #C9A27E;
+    --rose-dark: #B08A5F;
+    --plum: #5C2A4D;
+    --plum-dark: #3D1A33;
+    --plum-light: #7A3E66;
+    --text: #2E2A2E;
+    --text-soft: #6B5E6B;
+    --white: #FFFFFF;
+    --shadow: 0 4px 24px rgba(92, 42, 77, 0.10);
+    --shadow-lg: 0 12px 40px rgba(92, 42, 77, 0.18);
+    --radius: 14px;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Poppins', -apple-system, sans-serif;
+}
+
+/* ---------- 2. BASE ---------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.7;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    color: var(--plum);
+}
+
+p {
+    color: var(--text-soft);
+}
+
+a {
+    color: var(--plum);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 5.5rem 0;
+}
+
+.section-alt {
+    background: var(--white);
+}
+
+.eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose-dark);
+    margin-bottom: 0.75rem;
+}
+
+.eyebrow.center {
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+h2.center {
+    text-align: center;
+}
+
+h2.center::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--rose);
+    border-radius: 2px;
+    margin: 1rem auto 0;
+}
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+    display: inline-block;
+    padding: 15px 34px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--plum);
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(92, 42, 77, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--plum-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(92, 42, 77, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--plum);
+    transform: translateY(-2px);
+}
+
+/* For non-hero outline buttons */
+.section .btn-outline,
+.section-alt .btn-outline {
+    color: var(--plum);
+    border-color: var(--plum);
+}
+
+.section .btn-outline:hover,
+.section-alt .btn-outline:hover {
+    background: var(--plum);
+    color: var(--white);
+}
+
+/* ---------- 5. HEADER / NAV ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 246, 240, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 162, 126, 0.2);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--plum);
+    line-height: 1.15;
+}
+
+.logo span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--rose-dark);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nav {
+    display: flex;
+    gap: 1.9rem;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.2s;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--rose);
+    transition: width 0.25s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--plum);
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+    width: 100%;
+}
+
+/* ---------- 6. HERO ---------- */
+.hero {
+    background: linear-gradient(rgba(61, 26, 51, 0.55), rgba(61, 26, 51, 0.68)),
+                url('images/hero.jpg') center/cover no-repeat;
+    padding: 9rem 0 8rem;
+    text-align: center;
+    position: relative;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #F5D5B8;
+    margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+    font-size: 3.8rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    font-weight: 700;
+}
+
+.hero-sub {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 auto 2.5rem;
+    max-width: 540px;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-sub strong {
+    color: #F5D5B8;
+    font-weight: 600;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ---------- 7. STATS BAR ---------- */
+.stats-bar {
+    background: var(--plum);
+    padding: 2.5rem 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---------- 8. ABOUT (editorial two-column) ---------- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.about-text p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+}
+
+.about-text strong {
+    color: var(--plum);
+}
+
+.about-image img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+/* ---------- 9. WHY CHOOSE US ---------- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.feature {
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: var(--rose);
+    margin-bottom: 0.75rem;
+    line-height: 1;
+}
+
+.feature h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ---------- 10. SERVICES ---------- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+}
+
+.service-card {
+    background: var(--cream);
+    border: 1px solid rgba(201, 162, 126, 0.25);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--rose);
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+}
+
+.service-card .price {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-weight: 600;
+    color: var(--plum);
+    font-size: 1.05rem;
+}
+
+.services-cta {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.services-cta a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--plum);
+    border-bottom: 2px solid var(--rose);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+}
+
+.services-cta a:hover {
+    color: var(--rose-dark);
+    border-color: var(--plum);
+}
+
+/* ---------- 11. BRANDS STRIP ---------- */
+.brands-strip {
+    background: var(--cream-deep);
+    padding: 2.5rem 0;
+    text-align: center;
+}
+
+.brands-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose-dark);
+    margin-bottom: 1.25rem;
+}
+
+.brands-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem 2.5rem;
+    align-items: center;
+}
+
+.brands-list span {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--plum);
+    opacity: 0.65;
+    transition: opacity 0.2s;
+}
+
+.brands-list span:hover {
+    opacity: 1;
+}
+
+/* ---------- 12. PRICE LIST ---------- */
+.price-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    font-size: 0.95rem;
+}
+
+.price-block {
+    margin-bottom: 3rem;
+}
+
+.price-block h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--rose);
+    color: var(--plum);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--white);
+    border: 1px solid rgba(201, 162, 126, 0.25);
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 400px;
+}
+
+.price-table thead {
+    background: var(--plum);
+    color: var(--white);
+}
+
+.price-table th {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.price-table th:not(:first-child) {
+    text-align: center;
+}
+
+.price-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(201, 162, 126, 0.15);
+    color: var(--text-soft);
+}
+
+.price-table td:not(:first-child) {
+    text-align: center;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.price-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.price-table tbody tr:hover {
+    background: var(--cream);
+}
+
+.price-note {
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--rose-dark);
+    text-align: center;
+}
+
+/* Packages */
+.package-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.package-card {
+    background: var(--white);
+    border: 2px solid var(--rose);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    text-align: center;
+}
+
+.package-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--plum);
+    margin-bottom: 0.25rem;
+}
+
+.package-duration {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--rose-dark);
+    margin-bottom: 0.75rem;
+}
+
+.package-price {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--plum);
+    margin-bottom: 1.25rem;
+}
+
+.package-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.package-card li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+}
+
+.package-card li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--rose);
+    font-weight: 700;
+}
+
+/* Terms */
+.terms {
+    margin-top: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cream);
+    border-left: 4px solid var(--rose);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.terms p {
+    color: var(--plum);
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+}
+
+.terms ul {
+    padding-left: 1.25rem;
+    margin: 0;
+}
+
+.terms li {
+    font-size: 0.88rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-soft);
+}
+
+/* ---------- 13. GALLERY ---------- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: var(--radius);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    background: #EEE;
+    cursor: pointer;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 16px 40px rgba(92, 42, 77, 0.25);
+    z-index: 2;
+    position: relative;
+}
+
+/* ---------- 14. REVIEWS ---------- */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+}
+
+.review-card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    position: relative;
+    border: 1px solid rgba(201, 162, 126, 0.25);
+}
+
+.review-card::before {
+    content: "\201C";
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--rose);
+    line-height: 1;
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    opacity: 0.4;
+}
+
+.review-card p {
+    position: relative;
+    z-index: 1;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.review-card .reviewer {
+    margin-top: 1.25rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--plum);
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+.reviews-cta {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.reviews-cta a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--plum);
+    border-bottom: 2px solid var(--rose);
+    padding-bottom: 2px;
+}
+
+.reviews-cta a:hover {
+    color: var(--rose-dark);
+}
+
+/* ---------- 15. CONTACT ---------- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contact-info p {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.contact-info strong {
+    color: var(--plum);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-info a {
+    border-bottom: 1px solid var(--rose);
+    transition: border-color 0.2s;
+}
+
+.contact-info a:hover {
+    border-color: var(--plum);
+}
+
+.socials {
+    display: flex;
+    gap: 1.25rem;
+    margin: 1.25rem 0 1.75rem;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 2px solid var(--rose);
+    padding-bottom: 2px;
+}
+
+.contact-map iframe {
+    width: 100% !important;
+    max-width: 100%;
+    display: block;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ---------- 16. FOOTER ---------- */
+.footer {
+    background: var(--plum-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+}
+
+.footer-small {
+    font-size: 0.78rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ---------- 17. FLOATING WHATSAPP BUTTON ---------- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    z-index: 200;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
+}
+
+/* ---------- 18. TABLET / MOBILE (max 768px) ---------- */
+@media (max-width: 768px) {
+    h2,
+    .about-text h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .section {
+        padding: 3.5rem 0;
+    }
+
+    .eyebrow {
+        text-align: center;
+    }
+
+    /* Header */
+    .header-inner {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .logo span {
+        font-size: 0.62rem;
+        letter-spacing: 0.5px;
+    }
+
+    .nav {
+        gap: 1rem;
+        row-gap: 0.4rem;
+        justify-content: center;
+    }
+
+    .nav a {
+        font-size: 0.78rem;
+        padding: 2px 0;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 5rem 0 4.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+        line-height: 1.15;
+    }
+
+    .hero-sub {
+        font-size: 1rem;
+        padding: 0 8px;
+        margin-bottom: 1.75rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Stats */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem 1rem;
+    }
+
+    .stat-number {
+        font-size: 1.9rem;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+    }
+
+    /* About */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .about-text h2 {
+        text-align: center;
+    }
+
+    .about-text p {
+        text-align: center;
+        font-size: 0.95rem;
+    }
+
+    .about-image img {
+        max-height: 400px;
+    }
+
+    /* Features */
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem 1rem;
+    }
+
+    .feature {
+        padding: 1rem 0.5rem;
+    }
+
+    .feature h3 {
+        font-size: 1rem;
+    }
+
+    .feature p {
+        font-size: 0.82rem;
+    }
+
+    /* Services */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.15rem;
+    }
+
+    /* Brands */
+    .brands-list {
+        gap: 0.75rem 1.5rem;
+    }
+
+    .brands-list span {
+        font-size: 1rem;
+    }
+
+    /* Prices */
+    .price-block h3 {
+        font-size: 1.15rem;
+    }
+
+    .price-table {
+        font-size: 0.8rem;
+        min-width: 340px;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 0.55rem 0.7rem;
+    }
+
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .package-price {
+        font-size: 1.75rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .gallery-grid img {
+        height: 160px;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-card {
+        padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .review-card::before {
+        font-size: 2.5rem;
+        top: 4px;
+        left: 8px;
+        opacity: 0.25;
+    }
+
+    /* Contact */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-info p {
+        font-size: 0.9rem;
+    }
+
+    .contact-info strong {
+        font-size: 0.75rem;
+    }
+
+    .contact-map iframe {
+        height: 260px !important;
+    }
+
+    .socials {
+        gap: 0.85rem;
+        margin: 1rem 0 1.5rem;
+    }
+
+    .footer {
+        padding: 2rem 0;
+    }
+
+    .whatsapp-float {
+        bottom: 16px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* ---------- 19. SMALL PHONES (max 420px) ---------- */
+@media (max-width: 420px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-sub {
+        font-size: 0.92rem;
+    }
+
+    .btn {
+        padding: 11px 22px;
+        font-size: 0.85rem;
+    }
+
+    .gallery-grid img {
+        height: 140px;
+    }
+}
+
+/* ============================================
+   ANIMATIONS — added for motion
+   ============================================ */
+
+/* ---------- A. SCROLL REVEAL BASE ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays for grid children */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ---------- B. HERO ENTRANCE ANIMATION ---------- */
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-eyebrow {
+    animation: heroFadeUp 0.8s ease-out 0.1s both;
+}
+
+.hero h1 {
+    animation: heroFadeUp 0.9s ease-out 0.25s both;
+}
+
+.hero-sub {
+    animation: heroFadeUp 0.9s ease-out 0.45s both;
+}
+
+.hero-buttons {
+    animation: heroFadeUp 0.9s ease-out 0.65s both;
+}
+
+/* ---------- C. HEADER SHRINK ON SCROLL ---------- */
+.header {
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+    box-shadow: 0 2px 16px rgba(92, 42, 77, 0.08);
+}
+
+.header.scrolled .header-inner {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.header.scrolled .logo {
+    font-size: 1.15rem;
+}
+
+/* ---------- D. SUBTLE HERO PARALLAX ---------- */
+.hero {
+    background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+    /* Disable parallax on mobile — it's janky there */
+    .hero {
+        background-attachment: scroll;
+    }
+}
+
+/* ---------- E. ENHANCED HOVER ANIMATIONS ---------- */
+.service-card,
+.feature,
+.review-card,
+.gallery-grid img {
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.feature:hover {
+    transform: translateY(-4px);
+}
+
+.feature:hover .feature-icon {
+    transform: rotate(45deg) scale(1.15);
+}
+
+.feature-icon {
+    transition: transform 0.4s ease;
+    display: inline-block;
+}
+
+/* Button press effect */
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Nav link underline already animates, but smoother now */
+.nav a::after {
+    transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ---------- F. FLOATING WHATSAPP PULSE ---------- */
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4),
+                    0 0 0 0 rgba(37, 211, 102, 0.5);
+    }
+    70% {
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4),
+                    0 0 0 14px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4),
+                    0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+.whatsapp-float {
+    animation: whatsappPulse 2.5s infinite;
+}
+
+/* ---------- G. REDUCED MOTION (accessibility) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
