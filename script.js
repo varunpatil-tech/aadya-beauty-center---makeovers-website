@@ -1,6 +1,6 @@
 // ============================================
 // AADYA BEAUTY PARLOUR — SCRIPT
-// Smooth scroll + active nav + scroll animations
+// Smooth scroll + active nav + scroll animations + auto slideshow + price search
 // ============================================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -53,15 +53,12 @@ document.addEventListener("DOMContentLoaded", function () {
     highlightNav();
 
     // ---------- 3. AUTO-ADD REVEAL CLASSES ----------
-    // Adds "reveal" class to elements we want to animate in.
-    // No need to manually edit HTML.
-    const revealSelectors = [
+            const revealSelectors = [
         '.about-text', '.about-image',
         '.feature', '.service-card', '.review-card',
-        '.gallery-grid img',
-        '.price-block', '.price-intro',
+        '.price-intro', '.faq-item',
         '.brands-list', '.contact-grid',
-        '.stats-bar',
+        '.stats-bar', '.radial-diagram',
         '.features-grid h2', '.services-grid', '.reviews-grid'
     ];
 
@@ -72,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Stagger delays for grid children
-    ['.feature', '.service-card', '.review-card', '.gallery-grid img'].forEach(function (sel) {
+    ['.feature', '.service-card', '.review-card'].forEach(function (sel) {
         document.querySelectorAll(sel).forEach(function (el, index) {
             const delay = (index % 4) + 1;
             el.classList.add('reveal-delay-' + delay);
@@ -160,5 +157,155 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener('scroll', updateHeader);
     updateHeader();
+
+    // ---------- 7. AUTO SLIDESHOW ----------
+    const slideshow = document.getElementById('slideshow');
+    const track = document.getElementById('slideshow-track');
+    const slides = track ? track.querySelectorAll('.slide') : [];
+    const prevBtn = document.getElementById('slideshow-prev');
+    const nextBtn = document.getElementById('slideshow-next');
+    const dotsContainer = document.getElementById('slideshow-dots');
+    const captionEl = document.getElementById('slideshow-caption');
+
+    if (slideshow && slides.length > 0) {
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        const AUTO_DELAY = 3500; // 3.5 seconds
+        let autoTimer = null;
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'slideshow-dot';
+            dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+            dot.addEventListener('click', function () {
+                goToSlide(i);
+                resetAutoPlay();
+            });
+            dotsContainer.appendChild(dot);
+        }
+        const dots = dotsContainer.querySelectorAll('.slideshow-dot');
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+
+            currentSlide = index;
+            track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+
+            const img = slides[currentSlide].querySelector('img');
+            if (img && captionEl) {
+                captionEl.textContent = img.alt;
+            }
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        function startAutoPlay() {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(nextSlide, AUTO_DELAY);
+        }
+
+        function stopAutoPlay() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function resetAutoPlay() {
+            stopAutoPlay();
+            startAutoPlay();
+        }
+
+        nextBtn.addEventListener('click', function () {
+            nextSlide();
+            resetAutoPlay();
+        });
+
+        prevBtn.addEventListener('click', function () {
+            prevSlide();
+            resetAutoPlay();
+        });
+
+        slideshow.addEventListener('mouseenter', stopAutoPlay);
+        slideshow.addEventListener('mouseleave', startAutoPlay);
+
+        // Touch swipe on mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slideshow.addEventListener('touchstart', function (e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slideshow.addEventListener('touchend', function (e) {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            if (Math.abs(swipeDistance) < 50) return;
+            if (swipeDistance < 0) nextSlide();
+            else prevSlide();
+            resetAutoPlay();
+        }, { passive: true });
+
+        // Start
+        goToSlide(0);
+        startAutoPlay();
+    }
+
+    // ---------- 8. PRICE LIST SEARCH ----------
+    const priceSearch = document.getElementById('price-search');
+    const priceBlocks = document.querySelectorAll('.price-block');
+    const noResults = document.getElementById('price-no-results');
+
+    if (priceSearch && priceBlocks.length > 0) {
+        priceSearch.addEventListener('input', function () {
+            const query = priceSearch.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            priceBlocks.forEach(function (block) {
+                const summary = block.querySelector('summary');
+                const categoryName = summary ? summary.textContent.toLowerCase() : '';
+                const allText = block.textContent.toLowerCase();
+
+                if (!query) {
+                    // Empty search — show all, keep them collapsed (except first)
+                    block.style.display = '';
+                    block.classList.remove('search-match');
+                    block.open = block === priceBlocks[0];
+                    visibleCount++;
+                    return;
+                }
+
+                // If the query matches the category name OR any text inside the block
+                const matchesCategory = categoryName.includes(query);
+                const matchesContent = allText.includes(query);
+
+                if (matchesCategory || matchesContent) {
+                    block.style.display = '';
+                    block.classList.add('search-match');
+                    block.open = true; // auto-open matched blocks
+                    visibleCount++;
+                } else {
+                    block.style.display = 'none';
+                    block.classList.remove('search-match');
+                }
+            });
+
+            // Show/hide no-results message
+            if (noResults) {
+                if (visibleCount === 0 && query) {
+                    noResults.classList.add('show');
+                } else {
+                    noResults.classList.remove('show');
+                }
+            }
+        });
+    }
 
 });
